@@ -2,23 +2,14 @@
   const root = document.documentElement;
   const secs = [...document.querySelectorAll('.hero,.band,section,footer')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) return;
+  if (reduce) return;
 
   const ch = () => root.clientHeight;
   const setVh = () => root.style.setProperty('--vh', ch() + 'px');
   setVh(); addEventListener('resize', setVh);
 
-  /* 1. Isi section masuk bertahap */
-  const sel = 'h1,h2,.blk-y,.hero .r>p,.pill,.two p,.two>img,.row,.plan,.promo,.gal>div,.info,.cap,footer .wrap>p';
-  secs.forEach(s => s.querySelectorAll(sel).forEach((n, k) => { n.classList.add('rv'); n.style.setProperty('--d', (k * 70) + 'ms'); }));
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.intersectionRatio >= 0.35) e.target.classList.add('in');
-    else if (!e.isIntersecting) e.target.classList.remove('in');
-  }), { threshold: [0, 0.35] });
-  secs.forEach(s => io.observe(s));
-  root.classList.add('anim');
 
-  /* 2. Menu aktif + titik navigasi */
+  /* 1. Menu aktif + titik navigasi */
   const links = [...document.querySelectorAll('nav.top a')];
   const ids = secs.map(s => s.id);
   const dots = document.createElement('div');
@@ -55,7 +46,7 @@
   }
   addEventListener('scroll', () => { clearTimeout(settleT); settleT = setTimeout(settle, 160); }, { passive: true });
 
-  /* 3. Slide antar section (hanya mouse/trackpad di layar besar) */
+  /* 2. Slide antar section (hanya mouse/trackpad di layar besar) */
   const big = matchMedia('(min-width:900px) and (min-height:560px) and (hover:hover) and (pointer:fine)');
   let on = false, anim = false, lastWheel = 0, lastEnd = 0;
   const apply = () => { on = big.matches; root.classList.toggle('js', on); };
